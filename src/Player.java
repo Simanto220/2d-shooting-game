@@ -1,10 +1,21 @@
 import java.awt.*;
 
 public class Player {
-    private int x,y;
-    public  Player(int x, int y){
-        this.x=x;
-        this.y=y;
+    private int x, y;
+    private WeaponStrategy weaponStrategy;
+
+    public Player(int x, int y) {
+        this.x = x;
+        this.y = y;
+        this.weaponStrategy = new SingleShotStrategy();
+    }
+
+    public void setWeaponStrategy(WeaponStrategy strategy) {
+        this.weaponStrategy = strategy;
+    }
+
+    public void shoot(java.util.ArrayList<Bullet> bullets) {
+        weaponStrategy.shoot(x, y, bullets);
     }
     public void moveLeft(){
         if(x>0)
